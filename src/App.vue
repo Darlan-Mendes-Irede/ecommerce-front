@@ -2,39 +2,29 @@
 import { Product } from './model/product.model'
 import ProductCard from './components/card/ProductCard.vue'
 import { Cart } from './model/cart.model'
+import CartItem from './components/card/CartItem.vue'
 export default {
   data() {
     return {
       cart: new Cart(),
       products: [
-        new Product('Guitarra', '22 trastes', 200, 0.05),
-        new Product('Guitarra2', '22 trastes', 200, 0.05),
+        new Product('1', 'Guitarra', '22 trastes', 200, 0.05),
+        new Product('2', 'Guitarra2', '22 trastes', 200, 0.05),
       ],
     }
   },
   methods: {
-    addItem(product: Product) {
-      const existItem = this.cart.list.some((item) => item.product.title === product.title)
-      if (existItem) {
-        this.cart.list.map((item) => {
-          if (item.product.title === product.title) {
-            item.quantity += 1
-            return item
-          } else {
-            item
-          }
-        })
-        this.cart.total += 1
-      } else {
-        this.cart.list.push({ product, quantity: 1 })
-        this.cart.total += 1
-      }
+    addItem(item: Product) {
+      this.cart.addItem(item)
     },
-    decItem() {
-      this.cart.total -= 1
+    decItem(item: Product) {
+      this.cart.decrementItem(item)
+    },
+    removeItem(item: Product) {
+      this.cart.removeItem(item)
     },
   },
-  components: { ProductCard },
+  components: { ProductCard, CartItem },
 }
 </script>
 
@@ -46,10 +36,9 @@ export default {
   </main>
   <div>
     <h1>Carrinho</h1>
-    <div v-for="item in cart.list">
-      <h1>{{ item.product.title }}</h1>
-      <p>{{ item.quantity }}</p>
+    <div v-for="item in cart.list" :key="item.product.id">
+      <CartItem :item="item" @decrementItem="decItem" @removeItem="removeItem" />
     </div>
-    <p>total: {{ cart.total }}</p>
+    <p>total: {{ cart.getTotalPrice() }}</p>
   </div>
 </template>
