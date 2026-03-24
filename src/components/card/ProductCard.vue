@@ -1,10 +1,10 @@
 <template>
   <Card :style="{ width: '100%', minWidth: '200px', maxWidth: '220px' }">
     <template #header>
-      <img :src="'https://picsum.photos/200'" class="w-full object-cover" />
+      <img :src="mainImage" class="w-full object-cover" />
     </template>
     <template #title>
-      <h1>{{ product?.title }}</h1> </template
+      <h1>{{ product?.name }}</h1> </template
     >;
     <template #content>
       <p>{{ product?.description }}</p>
@@ -30,6 +30,11 @@ export default defineComponent({
   methods: {
     addItem(product: Product) {
       this.$emit('onClick', product)
+    },
+  },
+  computed: {
+    mainImage(): string {
+      return this.product?.images.find((i) => i.isMain)?.url ?? 'https://picsum.photos/200'
     },
   },
 })

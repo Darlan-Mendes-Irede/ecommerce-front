@@ -3,15 +3,18 @@ import { Product } from '@/model/product.model'
 import ProductCard from '@/components/card/ProductCard.vue'
 import { Cart } from '@/model/cart.model'
 import CartItem from '@/components/card/CartItem.vue'
+import { ProductRest } from '@/services/rest/product.rest'
 export default {
   data() {
     return {
       cart: new Cart(),
-      products: [
-        new Product('1', 'Guitarra', '22 trastes', 200, 0.05),
-        new Product('2', 'Guitarra2', '22 trastes', 200, 0.05),
-      ],
+      products: [],
     }
+  },
+  computed: {
+    rest(): ProductRest {
+      return new ProductRest()
+    },
   },
   methods: {
     addItem(item: Product) {
@@ -27,8 +30,27 @@ export default {
       const id = product.id
       this.$router.push({ path: `/products/${id}` })
     },
+    getProducts() {
+      const params = { page: 1, limit: 10 }
+      this.rest.getAll(params).then((res) => {
+        this.products = res.data.data.map((product: Product) => {
+          return new Product(
+            product.id,
+            product.name,
+            product.description,
+            product.price,
+            0,
+            product.images,
+          )
+        })
+        console.log(this.products, 'products')
+      })
+    },
   },
   components: { ProductCard, CartItem },
+  mounted() {
+    this.getProducts()
+  },
 }
 </script>
 
@@ -36,7 +58,7 @@ export default {
   <main>
     <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
       <div v-for="product in products">
-        <div @click="goToDetail(product)">
+        <div>
           <ProductCard :product="product" @onClick="addItem" />
         </div>
       </div>
