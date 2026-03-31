@@ -1,7 +1,7 @@
 import type { App } from 'vue'
 import PrimeVue from 'primevue/config'
 import Button from 'primevue/button'
-import { Card } from 'primevue'
+import { Card, InputText, Password } from 'primevue'
 import Aura from '@primeuix/themes/aura'
 export function setPrimeVue(app: App): void {
   app.use(PrimeVue, {
@@ -11,4 +11,6 @@ export function setPrimeVue(app: App): void {
   })
   app.component('Button', Button)
   app.component('Card', Card)
+  app.component('InputText', InputText)
+  app.component('Password', Password)
 }

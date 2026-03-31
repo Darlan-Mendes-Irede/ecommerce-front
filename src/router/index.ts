@@ -11,12 +11,16 @@ import { authorizedGuard } from './guards/authorized.guard'
 import NotFound from '@/views/not-found.vue'
 import Login from '@/views/Login.vue'
 import Register from '@/views/Register.vue'
+import Historic from '@/views/History.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
       path: '/login',
       component: Login,
+      meta: {
+        auth: false,
+      },
     },
     {
       path: '/register',
@@ -39,7 +43,15 @@ const router = createRouter({
           component: ProductDetail,
           meta: {
             auth: true,
-            role: ['customer'],
+            role: ['CUSTOMER'],
+          },
+        },
+        {
+          path: 'history',
+          component: Historic,
+          meta: {
+            auth: true,
+            role: ['CUSTOMER'],
           },
         },
       ],
@@ -48,7 +60,7 @@ const router = createRouter({
       path: '/admin',
       meta: {
         auth: true,
-        role: ['admin'],
+        role: ['ADMIN'],
       },
       component: AdminLayout,
       children: [
