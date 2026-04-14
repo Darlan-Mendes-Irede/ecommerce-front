@@ -1,9 +1,10 @@
 import { User } from '@/model/user.model'
 import { defineStore } from 'pinia'
+
 export const useAuthStore = defineStore('auth', {
   state: () => {
     return {
-      user: new User(),
+      user: localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')!) : new User(),
       accessToken: localStorage.getItem('accessToken') as null | string,
       refreshToken: localStorage.getItem('refressToken') as null | string,
     }
@@ -21,9 +22,13 @@ export const useAuthStore = defineStore('auth', {
     isAuth(state): boolean {
       return !!state.accessToken
     },
+    getAvatar(state): string {
+      return state.user?.avatarUrl ?? require('@/assets/user-avatar.png')
+    },
   },
   actions: {
     setUser(user: User) {
+      localStorage.setItem('user', JSON.stringify(user))
       this.user = user
     },
     setAccessToken(token: string) {

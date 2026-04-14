@@ -5,5 +5,6 @@ export class User {
     public name: string = '',
     public email: string = '',
     public role: Role = 'CUSTOMER',
+    public avatarUrl: string = '',
   ) {}
 }

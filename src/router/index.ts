@@ -16,6 +16,7 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
+      name:'login',
       path: '/login',
       component: Login,
       meta: {
