@@ -16,7 +16,7 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
-      name:'login',
+      name: 'login',
       path: '/login',
       component: Login,
       meta: {
@@ -50,6 +50,22 @@ const router = createRouter({
         {
           path: 'history',
           component: Historic,
+          meta: {
+            auth: true,
+            role: ['CUSTOMER'],
+          },
+        },
+        {
+          path: 'checkout',
+          component: () => import('@/views/Checkout/index.vue'),
+          meta: {
+            auth: true,
+            role: ['CUSTOMER'],
+          },
+        },
+        {
+          path: 'orders',
+          component: () => import('@/views/Orders/index.vue'),
           meta: {
             auth: true,
             role: ['CUSTOMER'],

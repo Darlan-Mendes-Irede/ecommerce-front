@@ -122,6 +122,7 @@
             </div>
             <button
               class="w-full bg-linear-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3 rounded-lg transition-all duration-200 transform hover:scale-105 active:scale-95"
+              @click="goToCheckout"
             >
               Ir para Checkout
             </button>
@@ -187,6 +188,9 @@ export default defineComponent({
       return this.cartStore.items.reduce((total, item) => {
         return total + (item?.product?.price || 0) * (item?.quantity || 0)
       }, 0)
+    },
+    goToCheckout() {
+      this.$router.push('/checkout')
     },
   },
 })
